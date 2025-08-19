@@ -86,6 +86,41 @@ export interface ClaudeMdFile {
   modified: number;
 }
 
+// HIFI Bridge API
+export interface HifiConfig {
+  base_url?: string;
+  api_key?: string;
+}
+
+export interface HifiTransactionRequest {
+  user_id: string;
+  amount: string; // e.g., "100.00"
+  currency: string; // "USD"
+  asset: string; // "USDC"
+  chain?: string;
+  destination_address?: string;
+  bank_account_id?: string;
+}
+
+export interface HifiResponse {
+  id?: string;
+  status?: string;
+  message?: string;
+  [key: string]: any;
+}
+
+export const hifi = {
+  configure: (cfg: Partial<HifiConfig>) => invoke<HifiConfig>("hifi_configure", cfg),
+  getConfig: () => invoke<HifiConfig>("hifi_get_config"),
+  createUser: (params: { external_user_id: string; email?: string }) =>
+    invoke<HifiResponse>("hifi_create_user", { req: params }),
+  initiateOnramp: (params: HifiTransactionRequest) =>
+    invoke<HifiResponse>("hifi_initiate_onramp", { req: params }),
+  initiateOfframp: (params: HifiTransactionRequest) =>
+    invoke<HifiResponse>("hifi_initiate_offramp", { req: params }),
+  getTransaction: (id: string) => invoke<HifiResponse>("hifi_get_transaction", { id }),
+};
+
 /**
  * Represents a file or directory entry
  */

@@ -1,6 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
+import { PrivyProvider } from "@privy-io/react-auth";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { AnalyticsErrorBoundary } from "./components/AnalyticsErrorBoundary";
 import { analytics, resourceMonitor } from "./lib/analytics";
@@ -38,7 +39,18 @@ ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
     >
       <ErrorBoundary>
         <AnalyticsErrorBoundary>
-          <App />
+          <PrivyProvider
+            appId={import.meta.env.VITE_PRIVY_APP_ID as string}
+            config={{
+              loginMethods: ["email", "wallet", "google", "apple"],
+              appearance: {
+                theme: import.meta.env.MODE === "development" ? "light" : "dark",
+              },
+              embeddedWallets: { createOnLogin: "users-without-wallets" },
+            }}
+          >
+            <App />
+          </PrivyProvider>
         </AnalyticsErrorBoundary>
       </ErrorBoundary>
     </PostHogProvider>
