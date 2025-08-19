@@ -26,6 +26,7 @@ import { useTabState } from "@/hooks/useTabState";
 import { AnalyticsConsentBanner } from "@/components/AnalyticsConsent";
 import { useAppLifecycle, useTrackEvent } from "@/hooks";
 import { StartupIntro } from "@/components/StartupIntro";
+import { WalletButton } from "@/components/WalletButton";
 
 type View = 
   | "welcome" 
@@ -527,6 +528,7 @@ function App() {
       <OutputCacheProvider>
         <TabProvider>
           <AppContent />
+          <WalletButton />
           <StartupIntro visible={showIntro} />
         </TabProvider>
       </OutputCacheProvider>

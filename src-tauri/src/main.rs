@@ -43,6 +43,7 @@ use commands::storage::{
     storage_insert_row, storage_execute_sql, storage_reset_database,
 };
 use commands::proxy::{get_proxy_settings, save_proxy_settings, apply_proxy_settings};
+use commands::hifi::{hifi_configure, hifi_get_config, hifi_initiate_onramp, hifi_initiate_offramp, hifi_get_transaction, hifi_create_user, HifiState};
 use process::ProcessRegistryState;
 use std::sync::Mutex;
 use tauri::Manager;
@@ -139,6 +140,9 @@ fn main() {
 
             // Initialize Claude process state
             app.manage(ClaudeProcessState::default());
+
+            // Initialize HIFI state from env
+            app.manage(HifiState::from_env());
 
             // Apply window vibrancy with rounded corners on macOS
             #[cfg(target_os = "macos")]
@@ -284,6 +288,14 @@ fn main() {
             // Proxy Settings
             get_proxy_settings,
             save_proxy_settings,
+
+            // HIFI Bridge
+            hifi_configure,
+            hifi_get_config,
+            hifi_create_user,
+            hifi_initiate_onramp,
+            hifi_initiate_offramp,
+            hifi_get_transaction,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
